@@ -1,0 +1,28 @@
+GLOTÓN — juego de laberinto para Linux
+======================================
+Comete todas las pastillas del laberinto sin que te atrapen. Cada nivel es un laberinto distinto,
+generado al azar, y los enemigos piensan cada uno a su manera:
+  SABUESO  (violeta)  te persigue por el camino más corto.
+  ATAJO    (rojo)     va adonde estás yendo, para cortarte el paso.
+  ERRANTE  (amarillo) da vueltas, pero si te huele cerca te sigue.
+  GUARDIÁN (azul)     cuida la zona donde quedan más pastillas.
+Las pastillas grandes los asustan unos segundos: ahí te los podés comer.
+La dificultad se acomoda a cómo jugás: si pasás niveles sin morir, aparecen enemigos más vivos.
+
+CÓMO SE JUEGA
+  ./GLOTON                 (o doble clic en el archivo)
+  Flechas o WASD: moverse · P: pausa · M: sonido · ESC: volver al título o salir
+  Alt+Enter: pantalla completa
+  En el título, mientras esperás, juega solo.
+
+REQUISITOS
+  Linux de 64 bits (x86_64) con glibc 2.34 o más nueva: Ubuntu 22.04+, Debian 12+, Linux Mint 21+,
+  Fedora 35+ o equivalentes.
+  Librerías gráficas OpenGL. Casi todos los escritorios las traen; si no abre, instalá:
+    Debian / Ubuntu / Mint:  sudo apt install libglu1-mesa
+    Fedora:                  sudo dnf install mesa-libGLU
+  Si falta la fuente DejaVu (fonts-dejavu), usa la letra básica: se ve más simple, pero anda.
+  Los récords se guardan en GLOTON.TOP, al lado del ejecutable.
+
+Hecho por Carlos Mammoli (LU2MCA) en QB64 Phoenix Edition — https://mammoli.ar
+QB64-PE y sus bibliotecas tienen licencias libres: ver la carpeta «licencias».

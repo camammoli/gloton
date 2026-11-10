@@ -16,4 +16,5 @@
 - [ ] **Parecido visual con un juego comercial conocido** (círculo que come, enemigos en forma de fantasmita, pastillas grandes en las esquinas). Al publicar, no nombrar ese juego; evaluar cambiar la forma de los enemigos y del jugador para que tenga identidad propia.
 - [ ] **Fuente fija** en `/usr/share/fonts/truetype/dejavu/`: en distros sin DejaVu cae en la letra básica. Evaluar incluir la fuente en el paquete (licencia libre) y buscarla al lado del ejecutable.
 - [ ] **Decidir:** repo en GitHub (público o privado) y si se publica la descarga en mammoli.ar.
-- [ ] Probar el paquete en otra distro (Ubuntu 22.04 en una máquina virtual o un contenedor con X).
+- [x] Paquete probado en un Ubuntu 22.04 limpio (Docker, 10/11): todas las librerías encontradas con libglu1-mesa instalada. Falta probarlo con ventana real en otra máquina.
+- [x] Publicado en https://mammoli.ar/proyectos/gloton/ (10/11) con descarga.

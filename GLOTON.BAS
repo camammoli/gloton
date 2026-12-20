@@ -42,6 +42,7 @@ CONST PAREDES_DE_MAS = 10 ' paredes que se abren de mas en cada nivel (abrir muc
 CONST SEMILLA_PRIMERO = 8 ' el laberinto del nivel 1 es siempre el mismo (0 = tambien al azar)
 CONST FUENTE = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 CONST ARCHIVO_RECORDS = "GLOTON.TOP"
+CONST VERSION_JUEGO = "1.1.0"
 ' ==========================================================
 
 CONST CX = COLS \ 2, CY = FILAS \ 2 ' centro del laberinto: ahi esta la casa de los enemigos
@@ -108,10 +109,11 @@ eNombre(3) = "GUARDIÁN": eTono(3) = 205 ' (nombres y colores van por tipo, no p
 
 rutaRecords = COMMAND$(0)
 rutaRecords = LEFT$(rutaRecords, _INSTRREV(rutaRecords, "/")) + ARCHIVO_RECORDS
+IF ENVIRON$("JUEGO_DATOS") <> "" THEN rutaRecords = ENVIRON$("JUEGO_DATOS") + ARCHIVO_RECORDS ' instalado por apt: los records van a la carpeta del usuario
 CargarRecords
 RANDOMIZE TIMER
 
-DIM modo AS INTEGER ' 0 titulo (juega solo), 1 jugando, 2 pausa, 3 fin, 4 anotar record
+DIM modo AS INTEGER ' 0 titulo (juega solo), 1 jugando, 2 pausa, 3 fin, 4 anotar record, 5 acerca de
 DIM k AS LONG, dt AS SINGLE, antes AS DOUBLE, acum AS SINGLE
 
 modo = 0: enDemo = -1: NuevaPartida
@@ -130,6 +132,9 @@ DO
                 IF k = 13 OR k = 32 THEN modo = 1: enDemo = 0: NuevaPartida: Sonido 3
                 IF k = 27 THEN SYSTEM
                 IF k = 77 OR k = 109 THEN silencio = NOT silencio
+                IF k = 65 OR k = 97 OR k = 15104 THEN modo = 5: finDesde = ahora ' A o F1: acerca de
+            CASE 5
+                IF ahora - finDesde > .4 THEN modo = 0
             CASE 1
                 SELECT CASE k
                     CASE 18432, 87, 119: jDeseo = 3 ' arriba
@@ -1329,7 +1334,7 @@ SUB Dibujar (modo AS INTEGER)
                 Cartel 430
                 Texto 0, ALTO / 2 - 200, "GLOTÓN", fGrande, HSV~&(ahora * 60, .6, 1), -1
                 Texto 0, ALTO / 2 - 112, "ENTER para jugar   ·   ESC para salir", fMedia, _RGB32(255, 255, 255), -1
-                Texto 0, ALTO / 2 - 74, "Flechas o WASD · P pausa · M sonido · Alt+Enter pantalla completa", fChica, _RGB32(180, 200, 230), -1
+                Texto 0, ALTO / 2 - 74, "Flechas o WASD · P pausa · M sonido · A acerca de · Alt+Enter pantalla completa", fChica, _RGB32(180, 200, 230), -1
                 Leyenda ALTO / 2 - 40, 0, 1
                 Leyenda ALTO / 2 - 14, 2, 3
                 Texto 0, ALTO / 2 + 22, "MEJORES PUNTAJES", fChica, _RGB32(255, 215, 90), -1
@@ -1342,6 +1347,18 @@ SUB Dibujar (modo AS INTEGER)
                 NEXT
                 Texto 0, ALTO / 2 + 182, "Mientras tanto juega solo: busca pastillas por caminos seguros y huye si no hay", fChica, _RGBA32(150, 255, 170, 160 + 90 * SIN(ahora * 3)), -1
             END IF
+        CASE 5
+            Cartel 470: Cartel 470 ' (dos capas: se lee mejor sobre el fondo)
+            Texto 0, ALTO / 2 - 215, "ACERCA DE GLOTÓN", fMedia, _RGB32(255, 215, 90), -1
+            Texto 0, ALTO / 2 - 165, "Versión " + VERSION_JUEGO, fChica, _RGB32(255, 255, 255), -1
+            Texto 0, ALTO / 2 - 120, "Juego original de Carlos Mammoli", fMedia, _RGB32(255, 255, 255), -1
+            Texto 0, ALTO / 2 - 75, "(c) 2026 Carlos Mammoli · MG Digital", fChica, _RGB32(220, 220, 220), -1
+            Texto 0, ALTO / 2 - 48, "Licencia MIT · el código fuente viene con el juego", fChica, _RGB32(220, 220, 220), -1
+            Texto 0, ALTO / 2 - 4, "Hecho en BASIC con QB64-PE", fChica, _RGB32(180, 200, 230), -1
+            Texto 0, ALTO / 2 + 22, "Tipografía DejaVu Sans Bold", fChica, _RGB32(180, 200, 230), -1
+            Texto 0, ALTO / 2 + 68, "Más programas y el repositorio APT:  mammoli.ar/apt", fChica, _RGB32(150, 255, 170), -1
+            Texto 0, ALTO / 2 + 100, "Tus récords se guardan en tu carpeta personal", fChica, _RGB32(150, 150, 150), -1
+            Texto 0, ALTO / 2 + 188, "Apretá cualquier tecla para volver", fChica, _RGBA32(255, 255, 255, 160 + 90 * SIN(ahora * 3)), -1
         CASE 2
             Cartel 120
             Texto 0, ALTO / 2 - 40, "PAUSA", fGrande, _RGB32(255, 255, 255), -1

@@ -1,4 +1,4 @@
 GLOTON
-GLOTON.TOP
+*.TOP
 dist/
 *.log

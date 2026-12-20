@@ -18,3 +18,10 @@
 - [ ] **Decidir:** repo en GitHub (público o privado) y si se publica la descarga en mammoli.ar.
 - [x] Paquete probado en un Ubuntu 22.04 limpio (Docker, 10/11): todas las librerías encontradas con libglu1-mesa instalada. Falta probarlo con ventana real en otra máquina.
 - [x] Publicado en https://mammoli.ar/proyectos/gloton/ (10/11) con descarga.
+
+## 20/12/2026 — v1.1.0, APT y repositorios públicos
+- Pantalla «Acerca de» (A o F1 desde el título), versión en `CONST VERSION_JUEGO`.
+- Records por usuario: variable `JUEGO_DATOS` (la define el lanzador del .deb); sin ella, al lado del ejecutable como siempre. Detectado porque el binario buscaba el .TOP junto al ejecutable (en /usr/lib no se puede escribir).
+- Paquete `.deb` (`packaging/build-deb.sh`) y repositorio APT propio https://mammoli.ar/apt/ (ver ~/Scripts/apt-mammoli). Ícono nuevo, verde como el jugador del juego.
+- Repos públicos camammoli/gloton en GitHub y Codeberg.
+- Sigue pendiente la identidad visual propia frente al juego comercial parecido (ver pendientes de arriba); los niveles largos y los carteles superpuestos tampoco se tocaron.

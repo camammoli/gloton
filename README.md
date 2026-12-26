@@ -1,5 +1,7 @@
 # Gloton
 
+> Repositorio espejado: [GitHub](https://github.com/camammoli/gloton) · [Codeberg](https://codeberg.org/camammoli/gloton). Se publica en los dos a la vez.
+
 Juego de laberinto en el que hay que comer todas las pastillas sin que te atrapen los enemigos. Cada nivel tiene un laberinto distinto, generado al azar y simétrico, y la dificultad sube sola según cómo juegues.
 
 ![Gloton](docs/img/juego.png)
